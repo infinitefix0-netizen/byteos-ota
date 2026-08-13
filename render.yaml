@@ -1,0 +1,27 @@
+# Render-Blueprint fuer den ByteOS-OTA-Server.
+#
+# So wird der Server oeffentlich:
+#   1. Diesen Ordner (ota/server) in ein GitHub-Repo legen.
+#   2. Auf render.com mit GitHub anmelden -> "New" -> "Blueprint" -> Repo waehlen.
+#   3. Render liest diese Datei, fragt nach dem Token, deployt.
+#   -> Du bekommst eine oeffentliche URL wie https://byteos-ota.onrender.com
+#
+# Die kostenlose Stufe schlaeft nach Leerlauf ein und braucht beim ersten
+# Aufruf ~30 s zum Aufwachen - fuer Updates voellig ausreichend.
+services:
+  - type: web
+    name: byteos-ota
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # Beim Deploy fragt Render nach diesem Wert. Er ist dein Upload-Passwort.
+      - key: BYTEOS_OTA_TOKEN
+        sync: false
+    disk:
+      # Damit hochgeladene APKs einen Neustart ueberleben.
+      name: byteos-ota-data
+      mountPath: /app/data
+      sizeGB: 1

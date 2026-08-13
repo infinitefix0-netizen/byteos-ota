@@ -1,0 +1,9 @@
+# Hochgeladene APKs und das Manifest gehoeren nicht ins Repo -
+# die entstehen erst zur Laufzeit auf dem Server.
+data/*.apk
+data/manifest.json
+data/manifest.json.tmp
+
+# Python
+__pycache__/
+*.pyc
