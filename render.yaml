@@ -20,8 +20,8 @@ services:
       # Beim Deploy fragt Render nach diesem Wert. Er ist dein Upload-Passwort.
       - key: BYTEOS_OTA_TOKEN
         sync: false
-    disk:
-      # Damit hochgeladene APKs einen Neustart ueberleben.
-      name: byteos-ota-data
-      mountPath: /app/data
-      sizeGB: 1
+    # Hinweis: Die kostenlose Stufe erlaubt keine persistente Disk. Hochgeladene
+    # APKs liegen daher nur im fluechtigen Speicher und ueberleben einen
+    # Server-Neustart nicht - die Apps auf den Geraeten bleiben natuerlich
+    # installiert. Wer dauerhafte Ablage will, nimmt eine bezahlte Stufe und
+    # fuegt hier wieder einen disk-Block mit mountPath /app/data hinzu.
